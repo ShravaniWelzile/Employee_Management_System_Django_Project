@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employee Curd</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="cdnjs.cloudflare.com" />
+    <!-- Google Font (Poppins) -->
+    <link href="fonts.googleapis.com" rel="stylesheet" />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #001f5b, #0076a3, #e94560, #a30034);
+        background-image: url(data:image/jpeg;base64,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);
+
+        background-size: cover;
+        /* animation: gradient-animation 15s ease infinite; */
+      }
+
+      @keyframes gradient-animation {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .login-form {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 15px;
+        margin-top: 60px;
+        padding: 40px;
+        width: 700px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        color: #fff;
+      }
+
+      .login-form h1 {
+        margin-bottom: 25px;
+        font-size: 24px;
+        font-weight: 500;
+      }
+
+      .input-group {
+        position: relative;
+        margin-bottom: 25px;
+        text-align: left;
+      }
+
+      .input-group input {
+        width: 100%;
+        padding: 10px 10px 10px 40px;
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        border-radius: 5px;
+        outline: none;
+        color: #fff;
+      }
+
+      .input-group label {
+        position: absolute;
+        top: 50%;
+        left: 40px; /* Aligns label text next to the icon space */
+        transform: translateY(-50%);
+        color: rgba(255, 255, 255, 0.7);
+        pointer-events: none;
+        transition: 0.3s ease all;
+        padding-left: 5px;
+      }
+
+      .input-group input:focus + label,
+      .input-group input:valid + label {
+        top: 0;
+        left: 10px;
+        font-size: 18px;
+        color: #fff;
+        background-color: rgba(
+          0,
+          0,
+          0,
+          0.3
+        ); /* Optional: add background to label when active */
+        padding: 0 5px;
+      }
+
+      .input-group input:focus,
+      .input-group input:valid {
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      .input-group i {
+        position: absolute;
+        top: 50%;
+        left: 15px;
+        transform: translateY(-50%);
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .options {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        font-size: 14px;
+      }
+
+      .options a {
+        color: #fff;
+        text-decoration: none;
+        opacity: 0.7;
+      }
+
+      .options a:hover {
+        opacity: 1;
+      }
+
+      .login-btn {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 5px;
+        background: linear-gradient(90deg, #e94560, #a30034);
+        color: #fffefe;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s ease all;
+      }
+
+      .login-btn:hover {
+        opacity: 0.9;
+      }
+
+      .navbar {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 14px 40px;
+    padding-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: rgba(221, 143, 143, 0.596);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    z-index: 1000;
+}
+
+.brand {
+    font-size: 30px;
+    font-weight: 600;
+    color: white;
+    letter-spacing: 1px;
+}
+
+.nav-right a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 19px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    transition: 0.3s ease;
+}
+
+.nav-right a:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.logout {
+    background: linear-gradient(90deg, #dc3545, #b02a37);
+}
+
+.logout:hover {
+    background: linear-gradient(90deg, #b02a37, #dc3545);
+}
+
+    </style>
+  </head>
+  <body>
+
+    <nav class="navbar">
+    <div class="nav-left">
+        <span class="brand">Employee Management System</span>
+    </div>
+
+    <div class="nav-right">
+        <a href="/GetLoginPage/">Login</a>
+        <a href="/GetRegisterPage/">Register</a>
+        <a href="/GetEmpCurdPage/">Manage Employee</a>
+        <a href="/GetShowAllEmp/">View Employees</a>
+        <a href="/LogOutEmp/" class="logout">Logout</a>
+    </div>
+</nav>
+
+
+
+    <form class="login-form">
+      <h1>Manage Employee</h1>   <!--emp curd-->
+
+      <div class="input-group">
+        <input value="{{empdb.empname}}" name="empname" style="font-size: 18px" type="text"  />
+        <label for="empname"><i class="fa fa-user"></i> Employee Name</label>
+      </div>
+
+      <div class="input-group">
+        <input
+          name="password"
+          style="font-size: 18px"
+          type="password"
+          
+          value="{{empdb.password}}"
+        />
+        <label for="password"><i class="fa fa-lock"></i> Password</label>
+      </div>
+
+       <div class="input-group">
+        <input value="{{empdb.eid}}" name="eid" style="font-size: 18px" type="int" />
+        <label for="int"><i class="fa fa-lock"></i>Employee ID</label>
+      </div>
+
+      <div class="input-group">
+        <input value="{{empdb.salary}}" name="salary" style="font-size: 18px" type="int" />
+        <label for="int"><i class="fa fa-lock"></i>Salary</label>
+      </div>
+
+      <div class="input-group">
+        <input  value="{{empdb.dept}}" name="dept" style="font-size: 18px" type="text" />
+        <label for="text"><i class="fa fa-lock"></i>Department</label>
+      </div>
+
+      <div class="input-group">
+        <input value="{{empdb.email}}" name="email" style="font-size: 18px" type="email" />
+        <label for="email"><i class="fa fa-lock"></i>Email</label>
+      </div>
+
+      <div class="input-group">
+        <input value="{{empdb.phone}}" name="phone" style="font-size: 18px" type="int"  />
+        <label for="int"><i class="fa fa-lock"></i>Phone No</label>
+      </div>
+
+       <div class="input-group">
+        <input value="{{empdb.designation}}" name="designation" style="font-size: 18px" type="text"  />
+        <label for="text"><i class="fa fa-lock"></i>Designation</label>
+      </div>
+
+      <div class="input-group">
+        <input value="{{empdb.date_of_joining}}" name="date_of_joining" style="font-size: 18px" type="date" />
+        <label for="date"><i class="fa fa-lock"></i>Date_of_joining</label>
+      </div>
+
+      <button
+        style="width: 78px;"
+        type="submit"
+        class="login-btn"
+        formaction="/AddEmp/"
+      >
+       Add
+      </button>
+
+            <button
+        style="width: 78px; margin-left: 60px; margin-right: 40px;"
+        type="submit"
+        class="login-btn"
+        formaction="/ShowEmp/"
+      >
+        View
+      </button>
+
+            <button
+        style="width: 78px; margin-right: 40px ;"
+        type="submit"
+        class="login-btn"
+        formaction="/UpdateEmp/"
+      >
+        Update 
+      </button>
+
+            <button
+        style="width: 78px; margin-left: 5px ; margin-top: 10px;"
+        type="submit"
+        class="login-btn"
+        formaction="/DeleteEmp/"
+      >
+        Delete 
+      </button>
+
+      <span
+        style="
+          color: white;
+          font-weight: bold;
+          text-align: center;
+          padding-top: 20px;
+          display: block;
+        "
+        >{{msg}}</span
+      >
+    </form>
+  </body>
+</html>
